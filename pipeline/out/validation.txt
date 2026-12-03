@@ -1,7 +1,12 @@
-Maroon Ledger data build 2026-10-18 04:17
-753 checks, 751 pass, 2 flagged (tolerance $3m unless stated)
+Maroon Ledger data build 2026-12-03 06:21
+758 checks, 756 pass, 2 flagged (tolerance $3m unless stated)
 
-PASS  BP2 nominal GSP growth 2024-25 vs ABS: 3.6 vs 3.6 (diff 0.0)
+PASS  BP2 nominal GSP growth 2024-25 vs ABS (2024-25 State Accounts, the vintage BP2 quoted): 3.6 vs 3.6 (diff 0.0)
+PASS  2021-22 GSP: QGSO by-industry total vs ABS 5220.0: 457330.0 vs 457330.0 (diff 0.0)
+PASS  2022-23 GSP: QGSO by-industry total vs ABS 5220.0: 510276.0 vs 510276.0 (diff 0.0)
+PASS  2023-24 GSP: QGSO by-industry total vs ABS 5220.0: 513167.0 vs 513167.0 (diff 0.0)
+PASS  2024-25 GSP: QGSO by-industry total vs ABS 5220.0: 535132.0 vs 535132.0 (diff 0.0)
+PASS  2025-26 GSP: QGSO by-industry total vs ABS 5220.0: 562806.0 vs 562806.0 (diff 0.0)
 PASS  2021-22 tax children = taxation revenue: 20011.0 vs 20011.0 (diff 0.0)
 PASS  2021-22 grant children = grants revenue: 34135.0 vs 34135.0 (diff 0.0)
 PASS  2021-22 revenue tree = total revenue: 74185.0 vs 74185.0 (diff 0.0)

@@ -119,8 +119,15 @@ def bp3_regions():
 
 
 # ---------- ABS context ----------
-def abs_gsp():
-    wb = openpyxl.load_workbook(SRC / "abs" / "5220004_Annual_QLD.xlsx", read_only=True, data_only=True)
+# State Accounts vintages. The current one sets GSP; the earlier one is kept because it is the
+# vintage Budget Paper 2 quoted, so the BP2 growth check compares like with like.
+ABS_GSP_FILE = "5220004_Annual_QLD_2025-26.xlsx"   # 5220.0, 2025-26, released 18 November 2026
+ABS_GSP_PREV = "5220004_Annual_QLD.xlsx"           # 5220.0, 2024-25, released November 2025
+QGSO_GSP_FILE = "gross-state-product-industry-qld-1989-90-2025-26-current-prices-main-component.csv"
+
+
+def abs_gsp(fname=ABS_GSP_FILE):
+    wb = openpyxl.load_workbook(SRC / "abs" / fname, read_only=True, data_only=True)
     rs = list(wb["Data1"].iter_rows(values_only=True))
     j = next(i for i, h in enumerate(rs[0]) if h and "GROSS STATE PRODUCT: Current prices" in str(h) and str(h).startswith("All sectors"))
     out = {}
@@ -128,6 +135,21 @@ def abs_gsp():
         if r[0] and r[j] is not None:
             y = r[0].year
             out[f"{y-1}-{str(y)[2:]}"] = float(r[j])
+    return out
+
+
+def qgso_gsp():
+    """QGSO 'Gross state product by industry, Queensland' (current prices): the 'Gross state product'
+    total row, by financial year. QGSO republishes ABS 5220.0, so this is a cross-check, not a source."""
+    with open(SRC / "qgso" / QGSO_GSP_FILE, encoding="cp1252", newline="") as f:
+        rs = list(csv.reader(f))
+    hdr = next(r for r in rs if len(r) > 3 and re.match(r"\d{4}\D\d{2}$", r[2] or ""))
+    tot = next(r for r in rs if len(r) > 1 and r[1].strip() == "Gross state product")
+    out = {}
+    for h, v in zip(hdr[2:], tot[2:]):
+        m = re.match(r"(\d{4})\D(\d{2})$", h)
+        if m and v.strip():
+            out[f"{m.group(1)}-{m.group(2)}"] = float(v.replace(",", ""))
     return out
 
 
@@ -159,4 +181,4 @@ if __name__ == "__main__":
     reg = bp3_regions()
     print({k: round(v["Funds allocated"], 1) for k, v in reg.items()})
     print(round(sum(v["Funds allocated"] for k, v in reg.items() if k != "TOTAL"), 1))
-    print(abs_gsp()); print(abs_erp_june()); s = abs_sa4_erp_2025(); print(s, sum(s.values()))
+    print(abs_gsp()); print(qgso_gsp()); print(abs_erp_june()); s = abs_sa4_erp_2025(); print(s, sum(s.values()))

@@ -63,8 +63,8 @@ A handful of values the PDF layout defeats are transcribed by hand in `extract_s
 - **2025-26 Report on State Finances** (usually tabled late October): save it as
   `pipeline/sources/RSF-2025-26.pdf`, add `"2025-26"` to `RSF_YEARS` in `extract_rsf.py`, remove
   `"2025-26"` from `FWD` in `extract_bp2.py` (leave `ALL_FWD`), delete the `"2025-26": "estimate"`
-  entry in `STATUS` in `build_data.py`, then rebuild. ABS 2025-26 nominal GSP arrives in November;
-  until then the build stops with a missing-key error for 2025-26 GSP, which is deliberate.
+  entry in `STATUS` in `build_data.py`, then rebuild. ABS 2025-26 nominal GSP is already in
+  (State Accounts 2025-26, loaded December 2026), so no GSP change is needed for this step.
 - **2027-28 Budget** (June 2027): point the extractors at the new Budget Papers 2 and 3 and the new
   Service Delivery Statements, rebuild, and read every SDS line in `validation.txt`.
 

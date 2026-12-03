@@ -1,0 +1,12 @@
+fy,abs_2024_25_vintage,abs_2025_26_vintage,revision_$m,qgso_total,qgso_minus_abs,abs_growth_pct,bp2_nominal_gsp_forecast_pct,gsp_used,gsp_basis
+2019-20,361378.0,363584.0,2206.0,363584.0,0.0,,,,
+2020-21,368632.0,370715.0,2083.0,370715.0,0.0,1.96,,,
+2021-22,455484.0,457330.0,1846.0,457330.0,0.0,23.36,,457330.0,ABS actual
+2022-23,507383.0,510276.0,2893.0,510276.0,0.0,11.58,,510276.0,ABS actual
+2023-24,512442.0,513167.0,725.0,513167.0,0.0,0.57,,513167.0,ABS actual
+2024-25,531007.0,535132.0,4125.0,535132.0,0.0,4.28,,535132.0,ABS actual
+2025-26,,562806.0,,562806.0,0.0,5.17,4.75,562806.0,ABS actual
+2026-27,,,,,,,6.5,599388,Derived: grown at Budget nominal GSP forecast (6.5%)
+2027-28,,,,,,,3.75,621865,Derived: grown at Budget nominal GSP forecast (3.75%)
+2028-29,,,,,,,4.5,649849,Derived: grown at Budget nominal GSP forecast (4.5%)
+2029-30,,,,,,,4.5,679093,Derived: grown at Budget nominal GSP forecast (4.5%)

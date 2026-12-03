@@ -50,9 +50,9 @@ SOURCES = {
     **{f"od{b}": {"title": f"{b} State Budget, Budget Paper 2 tables (open data)",
                   "url": f"https://www.data.qld.gov.au/dataset/{b}-state-budget-budget-paper-2-budget-strategy-and-outlook",
                   "publisher": "Queensland Government Open Data Portal", "date": b} for b in O.PAST_BUDGETS},
-    "abs5220": {"title": "Australian National Accounts: State Accounts, 2024-25 (cat. 5220.0), Queensland",
+    "abs5220": {"title": "Australian National Accounts: State Accounts, 2025-26 (cat. 5220.0), Queensland",
                 "url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-state-accounts/latest-release",
-                "publisher": "Australian Bureau of Statistics", "date": "November 2025"},
+                "publisher": "Australian Bureau of Statistics", "date": "18 November 2026"},
     "abs3101": {"title": "National, state and territory population, March 2026 (cat. 3101.0)",
                 "url": "https://www.abs.gov.au/statistics/people/population/national-state-and-territory-population/latest-release",
                 "publisher": "Australian Bureau of Statistics", "date": "2026"},
@@ -122,19 +122,47 @@ m = re.search(r"nominal GSP growth rates\s+are ([\d.]+)% in 2024-25, (\S+?)% in 
               r" (\S+?)% in 2028-29 and (\S+?)% in\s+2029-30", bp2txt.replace("\n", " ").replace("  ", " "))
 assert m, "nominal GSP growth note not found"
 gsp_growth = dict(zip(B.ALL_FWD, [frac(x) for x in m.groups()[1:]]))
-gsp_a, erp = O.abs_gsp(), O.abs_erp_june()
-check("BP2 nominal GSP growth 2024-25 vs ABS", float(m.group(1)), round((gsp_a["2024-25"] / gsp_a["2023-24"] - 1) * 100, 1), tol=0.05)
+gsp_a, gsp_prev, gsp_q, erp = O.abs_gsp(), O.abs_gsp(O.ABS_GSP_PREV), O.qgso_gsp(), O.abs_erp_june()
+check("BP2 nominal GSP growth 2024-25 vs ABS (2024-25 State Accounts, the vintage BP2 quoted)",
+      float(m.group(1)), round((gsp_prev["2024-25"] / gsp_prev["2023-24"] - 1) * 100, 1), tol=0.05)
+for y in YEARS:
+    if y in gsp_a:
+        check(f"{y} GSP: QGSO by-industry total vs ABS 5220.0", gsp_q.get(y), gsp_a[y], tol=0.5)
 
+# GSP: ABS actual for every year the State Accounts cover, whatever the fiscal status of the year;
+# later years grown from the latest ABS year at the Budget nominal GSP forecasts.
+gsp_last = max(y for y in YEARS if y in gsp_a)
 context = {}
-g, p = gsp_a["2024-25"], erp["2024-25"]
+g, p = gsp_a[gsp_last], erp["2024-25"]
 for y in YEARS:
     if y in ACTUAL:
-        context[y] = {"gsp": gsp_a[y], "gsp_basis": "ABS actual", "pop": erp[y], "pop_basis": "ABS ERP, 30 June"}
+        c = {"pop": erp[y], "pop_basis": "ABS ERP, 30 June"}
+    else:
+        p *= 1 + pop_growth[y] / 100
+        c = {"pop": round(p), "pop_basis": f"Derived: 30 June 2025 ERP grown at Budget population forecast ({pop_growth[y]}%)"}
+    if y in gsp_a:
+        gc = {"gsp": gsp_a[y], "gsp_basis": "ABS actual"}
     else:
         g *= 1 + gsp_growth[y] / 100
-        p *= 1 + pop_growth[y] / 100
-        context[y] = {"gsp": round(g), "gsp_basis": f"Derived: grown at Budget nominal GSP forecast ({gsp_growth[y]}%)",
-                      "pop": round(p), "pop_basis": f"Derived: 30 June 2025 ERP grown at Budget population forecast ({pop_growth[y]}%)"}
+        gc = {"gsp": round(g), "gsp_basis": f"Derived: grown at Budget nominal GSP forecast ({gsp_growth[y]}%)"}
+    context[y] = {**gc, **c}
+
+# Intermediates: both ABS vintages, the QGSO cross-check, revisions and growth against the Budget forecast.
+with open(OUT / "gsp_vintages.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["fy", "abs_2024_25_vintage", "abs_2025_26_vintage", "revision_$m", "qgso_total", "qgso_minus_abs",
+                "abs_growth_pct", "bp2_nominal_gsp_forecast_pct", "gsp_used", "gsp_basis"])
+    prev = None
+    for y in sorted(set(gsp_a) | set(YEARS)):
+        if y < "2019-20" and y not in YEARS:
+            continue
+        a, o, q = gsp_a.get(y), gsp_prev.get(y), gsp_q.get(y)
+        gr = round((a / gsp_a[prev] - 1) * 100, 2) if a is not None and prev in gsp_a else ""
+        w.writerow([y, o if o is not None else "", a if a is not None else "",
+                    round(a - o, 1) if a is not None and o is not None else "",
+                    q if q is not None else "", round(q - a, 1) if q is not None and a is not None else "", gr,
+                    gsp_growth.get(y, ""), context[y]["gsp"] if y in context else "", context[y]["gsp_basis"] if y in context else ""])
+        prev = y
 
 # ------------------------------------------------------------------ revenue tree
 TAX_NAMES = [("payroll", "Payroll tax"), ("duties", "Transfer and other duties"), ("land", "Land tax"),
