@@ -7,7 +7,7 @@ So GGS outcome = numbers[1], NFPS outcome = numbers[5].
 import re
 from parse_lib import page_text, find_page, rows, pick, norm, split_line, num
 
-RSF_YEARS = ["2021-22", "2022-23", "2023-24", "2024-25"]
+RSF_YEARS = ["2021-22", "2022-23", "2023-24", "2024-25", "2025-26"]
 GGS, NFPS = 1, 5
 
 FUNCTIONS = [
@@ -201,7 +201,12 @@ def functions(y):
             name = lab.strip()
             if norm(name) == norm(dict(FUNCTIONS)[cur]):
                 name += " n.e.c."
-            tree[cur]["children"].append({"name": name, "value": num(v)})
+            ch = {"name": name, "value": num(v)}
+            # RSF 2025-26 p.3-14 carries a hidden duplicate of the 'Housing and community amenities
+            # n.e.c.' line in its text layer (printed once on the page); skip exact repeats
+            if tree[cur]["children"] and tree[cur]["children"][-1] == ch:
+                continue
+            tree[cur]["children"].append(ch)
     return tree, total
 
 

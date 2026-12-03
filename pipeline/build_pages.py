@@ -106,7 +106,7 @@ PAGES = {
     <div class="card"><h3>Revenue and expenses over time</h3><p class="small muted">General Government Sector, accrual, $ billion</p><div class="chart" id="c-revexp"></div><div class="legend" id="l-revexp"></div></div>
     <div class="card"><h3>Net operating balance over time</h3><p class="small muted">Revenue less expenses, $ billion. Above zero is a surplus.</p><div class="chart" id="c-nob"></div><div class="legend" id="l-nob"></div></div>
   </div>
-  <p class="chart-note">Solid: actual outcomes. Dashed: 2025–26 estimated actual, the 2026–27 Budget and projections. Amounts are nominal, not adjusted for inflation.</p>
+  <p class="chart-note">Solid: actual outcomes. Dashed: the 2026–27 Budget and projections. Amounts are nominal, not adjusted for inflation.</p>
 </div></section>
 <section class="section"><div class="wrap">
   <div class="compare-bar"><span class="w">Compare</span><select id="fyA" aria-label="First year"></select><span class="w">with</span><select id="fyB" aria-label="Second year"></select>
@@ -187,7 +187,7 @@ PAGES = {
   <p class="lede" style="margin:12px 0 28px">For each year, what the Budget said in June, and what the Report on State Finances recorded after the year closed.</p>
   <div class="controls"><label class="ctl">Measure<span class="seg" id="measure"><button type="button" aria-pressed="true" data-v="nob">Operating balance</button><button type="button" aria-pressed="false" data-v="revenue">Revenue</button><button type="button" aria-pressed="false" data-v="expenses">Expenses</button><button type="button" aria-pressed="false" data-v="ggs_net_debt">Net debt</button></span></label></div>
   <div class="grid-2" style="align-items:start">
-    <div class="card"><h3 id="tr-title"></h3><div class="chart" id="tr-chart"></div><div class="legend"><span><i style="background:#d6c6c0;height:10px"></i>Budget estimate</span><span><i style="background:#73182c;height:10px"></i>Outcome</span><span><i style="background:#fff;border:2px dashed #73182c;height:10px"></i>Estimated actual (not final)</span></div></div>
+    <div class="card"><h3 id="tr-title"></h3><div class="chart" id="tr-chart"></div><div class="legend"><span><i style="background:#d6c6c0;height:10px"></i>Budget estimate</span><span><i style="background:#73182c;height:10px"></i>Outcome</span></div></div>
     <div><div class="tbl-wrap"><table class="ledger" id="tr-table"></table></div><p class="chart-note" id="tr-note"></p></div>
   </div>
 </div></section>
