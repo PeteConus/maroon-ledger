@@ -81,28 +81,26 @@ fy,item,value_$m,source_ref
 2024-25,Interest income,3773.0,
 2024-25,Dividends and tax equivalents from GOCs,1407.0,
 2024-25,Fines and other revenue,1785.0,
-2025-26,Taxation,28474.0,BP2 Table 3.2
-2025-26,Taxation > Payroll tax,8026.0,BP2 Table 3.2
-2025-26,Taxation > Transfer and other duties,8724.0,BP2 Table 3.2
-2025-26,Taxation > Land tax,2690.0,BP2 Table 3.2
-2025-26,Taxation > Motor vehicle taxes,3437.0,BP2 Table 3.2
-2025-26,Taxation > Gambling taxes,2349.0,BP2 Table 3.2
-2025-26,Taxation > Insurance taxes,1730.0,BP2 Table 3.2
-2025-26,Taxation > Other taxes,1518.0,BP2 Table 3.2
-2025-26,Commonwealth grants and GST,41864.0,BP2 Table 3.3
-2025-26,Commonwealth grants and GST > GST payments,16932.0,BP2 Table 3.3
-2025-26,Commonwealth grants and GST > Other Commonwealth current grants,19541.0,BP2 Table 3.3
-2025-26,Commonwealth grants and GST > Commonwealth capital grants,4938.0,BP2 Table 3.3
-2025-26,Commonwealth grants and GST > Other grants and contributions,452.0,BP2 Table 3.3
-2025-26,Royalties and land rents,6774.0,BP2 Table 3.4
-2025-26,Royalties and land rents > Coal royalties,4799.0,BP2 Table 3.4
-2025-26,Royalties and land rents > Petroleum royalties,1122.0,BP2 Table 3.4
-2025-26,Royalties and land rents > Other royalties,658.0,BP2 Table 3.4
-2025-26,Royalties and land rents > Land rents,195.0,BP2 Table 3.4
-2025-26,Sales of goods and services,7899.0,
-2025-26,Interest income,3539.0,
-2025-26,Dividends and tax equivalents from GOCs,1254.0,
-2025-26,Fines and other revenue,2214.0,
+2025-26,Taxation,28258.0,"RSF 2025-26, GGS Taxes"
+2025-26,Taxation > Payroll tax,7966.0,"RSF 2025-26, GGS Taxes"
+2025-26,Taxation > Transfer and other duties,8510.0,"RSF 2025-26, GGS Taxes"
+2025-26,Taxation > Land tax,2714.0,"RSF 2025-26, GGS Taxes"
+2025-26,Taxation > Motor vehicle taxes,3414.0,"RSF 2025-26, GGS Taxes"
+2025-26,Taxation > Gambling taxes,2363.0,"RSF 2025-26, GGS Taxes"
+2025-26,Taxation > Insurance taxes,1759.0,"RSF 2025-26, GGS Taxes"
+2025-26,Taxation > Other taxes,1532.0,"RSF 2025-26, GGS Taxes"
+2025-26,Commonwealth grants and GST,41466.0,"RSF 2025-26, GGS Grants Revenue"
+2025-26,Commonwealth grants and GST > GST payments,16921.0,"RSF 2025-26, GGS Grants Revenue"
+2025-26,Commonwealth grants and GST > Other Commonwealth current grants,19333.0,"RSF 2025-26, GGS Grants Revenue"
+2025-26,Commonwealth grants and GST > Commonwealth capital grants,4770.0,"RSF 2025-26, GGS Grants Revenue"
+2025-26,Commonwealth grants and GST > Other grants and contributions,442.0,"RSF 2025-26, GGS Grants Revenue"
+2025-26,Royalties and land rents,6766.0,"RSF 2025-26, AASB 1049 note: Other revenue"
+2025-26,Royalties and land rents > Royalties,6662.0,"RSF 2025-26, AASB 1049 note: Other revenue"
+2025-26,Royalties and land rents > Land rents,104.0,"RSF 2025-26, AASB 1049 note: Other revenue"
+2025-26,Sales of goods and services,7939.0,
+2025-26,Interest income,3748.0,
+2025-26,Dividends and tax equivalents from GOCs,1055.0,
+2025-26,Fines and other revenue,3092.0,
 2026-27,Taxation,29676.0,BP2 Table 3.2
 2026-27,Taxation > Payroll tax,8593.0,BP2 Table 3.2
 2026-27,Taxation > Transfer and other duties,8395.0,BP2 Table 3.2

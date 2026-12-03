@@ -4,7 +4,7 @@ from parse_lib import all_text, rows, pick, text_between
 
 PDF = "2026-27-budget-bp2-budget-strategy-outlook.pdf"
 ALL_FWD = ["2025-26", "2026-27", "2027-28", "2028-29", "2029-30"]  # column order in BP2 tables
-FWD = list(ALL_FWD)  # years taken from BP2; remove "2025-26" once its Report on State Finances is in
+FWD = ALL_FWD[1:]  # years taken from BP2; 2025-26 now comes from its Report on State Finances
 _T = None
 
 

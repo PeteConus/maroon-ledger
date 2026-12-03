@@ -15,7 +15,7 @@ fy,measure,budget,outcome,outcome_status,difference
 2024-25,expenses,90738.0,93393.0,actual,2655.0
 2024-25,nob,-2631.0,-4428.0,actual,-1797.0
 2024-25,ggs_net_debt,27407.0,16727.0,actual,-10680.0
-2025-26,revenue,91337.0,92018.0,estimate,681.0
-2025-26,expenses,99918.0,100863.0,estimate,945.0
-2025-26,nob,-8581.0,-8845.0,estimate,-264.0
-2025-26,ggs_net_debt,41803.0,33440.0,estimate,-8363.0
+2025-26,revenue,91337.0,92324.0,actual,987.0
+2025-26,expenses,99918.0,100144.0,actual,226.0
+2025-26,nob,-8581.0,-7820.0,actual,761.0
+2025-26,ggs_net_debt,41803.0,28523.0,actual,-13280.0

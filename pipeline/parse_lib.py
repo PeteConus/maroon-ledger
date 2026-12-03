@@ -10,13 +10,13 @@ from pathlib import Path
 
 SRC = Path(__file__).parent / "sources"
 
-NUM_RE = re.compile(r"^\(?-?[\d,]+(?:\.\d+)?\)?[a-z]?$|^-$|^\.\.$|^NA$|^—$")
+NUM_RE = re.compile(r"^\(?-?[\d,]+(?:\.\d+)?\)?[a-z]?$|^-\)?$|^\.\.$|^NA$|^—$")  # "-)": RSF 2025-26 pads every cell with ")"
 
 
 def num(tok):
     """'1,234' -> 1234 ; '(1,234)' -> -1234 ; '-' or '..' -> 0 ; 'NA' -> None."""
     t = tok.strip().rstrip("abcd")
-    if t in ("-", "..", "—"):
+    if t in ("-", "-)", "..", "—"):
         return 0.0
     if t == "NA":
         return None

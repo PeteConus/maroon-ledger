@@ -141,7 +141,7 @@
       line("Non-financial Public Sector net debt", function (y) { return D.series[y].nfps_net_debt; });
       $("#ledger").innerHTML = '<div class="tbl-wrap"><table class="ledger' + (basis === "accrual" ? "" : " revt") + '"><thead><tr>' + head + "</tr></thead><tbody>" +
         (body || '<tr><td colspan="4">No lines match “' + ML.esc(term) + "”.</td></tr>") + "</tbody></table></div>" +
-        '<p class="chart-note">' + (mode === "single" ? ML.yearLabel(fy) + ". Source: " + ML.sourceLink(ML.yearInfo[fy].src) + "." : "Actual years from each year's Report on State Finances; 2025–26 onwards from the 2026–27 Budget.") +
+        '<p class="chart-note">' + (mode === "single" ? ML.yearLabel(fy) + ". Source: " + ML.sourceLink(ML.yearInfo[fy].src) + "." : "Actual years from each year's Report on State Finances; 2026–27 onwards from the 2026–27 Budget.") +
         " A dash means the line is not published for that year. Sub-purpose detail for expenses is published only for actual years.</p>";
       document.querySelectorAll("[data-tog]").forEach(function (b) {
         b.addEventListener("click", function () { var id = b.getAttribute("data-tog"); open[id] = !open[id]; build(); });
@@ -304,7 +304,7 @@
         return "<tr><td>" + ML.disp(t.fy) + (t.outcome_status !== "actual" ? ' <span class="pill estimate">Est. actual</span>' : "") + "</td>" + tv(t.budget[k]) + tv(t.outcome[k]) + tv(t.outcome[k] - t.budget[k], true) + "</tr>";
       }).join("") + "</tbody>";
       $("#tr-note").innerHTML = "Budget figures are the Budget-year column of each June Budget (" + T.map(function (t) { return '<a href="' + D.sources[t.src_budget].url + '" target="_blank" rel="noopener">' + ML.disp(t.fy) + "</a>"; }).join(", ") +
-        "). Outcomes are from each year's Report on State Finances. 2025–26 is the estimated actual in the 2026–27 Budget; the 2025–26 Report on State Finances is usually tabled in late October.";
+        "). Outcomes are from each year's Report on State Finances.";
       vintages(k);
     }
     function vintages(k) {
@@ -329,11 +329,11 @@
         });
         if (latest) { var lp = pts[pts.length - 1], lt = S("text", { x: lp[0] + 8, y: lp[1] + 4, "font-size": 11, fill: "#8a5a05" }, svg); lt.textContent = ML.disp(b) + " Budget"; }
       });
-      var act = yrs.map(function (y, i) { return ML.yearInfo[y].status === "actual" || y === "2025-26" ? [x(i), yv(D.series[y][k]), y] : null; }).filter(Boolean);
+      var act = yrs.map(function (y, i) { return ML.yearInfo[y].status === "actual" || ML.yearInfo[y].status === "estimate" ? [x(i), yv(D.series[y][k]), y] : null; }).filter(Boolean);
       S("path", { d: act.map(function (p, i) { return (i ? "L" : "M") + p[0] + "," + p[1]; }).join(""), fill: "none", stroke: "#73182c", "stroke-width": 3 }, svg);
-      act.forEach(function (p) { S("circle", { cx: p[0], cy: p[1], r: 5, fill: p[2] === "2025-26" ? "#fff" : "#73182c", stroke: "#73182c", "stroke-width": 2 }, svg); });
+      act.forEach(function (p) { S("circle", { cx: p[0], cy: p[1], r: 5, fill: ML.yearInfo[p[2]].status === "estimate" ? "#fff" : "#73182c", stroke: "#73182c", "stroke-width": 2 }, svg); });
       var la = act[act.length - 1], t2 = S("text", { x: la[0] + 8, y: la[1] - 8, "font-size": 12, "font-weight": 600, fill: "#73182c" }, svg); t2.textContent = "Outcome";
-      $("#vint-legend").innerHTML = '<span><i style="background:#73182c"></i>Outcome (hollow: 2025–26 estimated actual)</span><span><i class="dash" style="color:#b9aaa5"></i>Earlier Budgets</span><span><i class="dash" style="color:' + GOLD + '"></i>2026–27 Budget</span>';
+      $("#vint-legend").innerHTML = '<span><i style="background:#73182c"></i>Outcome' + (act.some(function (p) { return ML.yearInfo[p[2]].status === "estimate"; }) ? " (hollow: estimated actual)" : "") + '</span><span><i class="dash" style="color:#b9aaa5"></i>Earlier Budgets</span><span><i class="dash" style="color:' + GOLD + '"></i>2026–27 Budget</span>';
     }
     segment(mEl, draw);
     draw();
@@ -363,7 +363,7 @@
        ["Cash surplus/(deficit)", "Net cash from operating activities less net cash spent on non-financial assets."],
        ["Net debt", "Borrowing, advances received and deposits held, less cash, deposits, advances paid and investments, loans and placements."],
        ["Actual", "Audited outcome published in the Report on State Finances after the year ends."],
-       ["Estimated actual", "Treasury's estimate for a year that has ended or is ending, published in the next Budget before the audited outcome is available. 2025–26 is shown on this basis until the 2025–26 Report on State Finances is published."],
+       ["Estimated actual", "Treasury's estimate for a year that has ended or is ending, published in the next Budget before the audited outcome is available. The Portfolios page still shows 2025–26 on this basis, because the Service Delivery Statements were published before the 2025–26 Report on State Finances."],
        ["Budget and projections", "The Budget year and the three following projection (forward estimate) years in the current Budget."],
        ["Expenses by purpose", "The ABS Government Purpose Classification, used by all Australian governments under the Uniform Presentation Framework. Sub-purposes are published only in the Report on State Finances, so only for actual years."]].map(function (d) {
         return "<div><b>" + d[0] + "</b><p>" + d[1] + "</p></div>";
@@ -372,15 +372,15 @@
       '<h2 style="margin-top:40px">Calculations</h2><div class="prose small"><ul style="padding-left:18px">' +
       "<li>All amounts are nominal dollars, not adjusted for inflation, in $ million in the source and shown in $ billion to one decimal place.</li>" +
       "<li><b>% of GSP</b> divides an amount by Queensland's nominal gross state product for the same financial year. Years up to 2025–26 use ABS State Accounts. From 2026–27 onwards, GSP is 2025–26 nominal GSP grown at the nominal GSP growth rates published in Budget Paper 2, Table 1.1 notes. These derived levels are ours, not Treasury's.</li>" +
-      "<li><b>Per person</b> divides an amount by Queensland's estimated resident population at 30 June at the end of the financial year. Actual years use ABS ERP. From 2025–26, the 30 June 2025 ERP is grown at the Budget's population growth forecasts. Also derived by us.</li>" +
+      "<li><b>Per person</b> divides an amount by Queensland's estimated resident population at 30 June at the end of the financial year. Years to 2024–25 use ABS ERP. From 2025–26, the 30 June 2025 ERP is grown at the Budget's population growth forecasts, until ABS publishes the 30 June 2026 estimate. Also derived by us.</li>" +
       "<li><b>Other taxes</b>, <b>fines and other revenue</b> are calculated as the published total less the named lines, so every breakdown adds to its published total.</li>" +
-      "<li>Revenue sub-categories for actual years follow the Report on State Finances (UPF tables); for 2025–26 onwards they follow Budget Paper 2 Tables 3.2 to 3.4. The two documents classify a few small items differently (for example, about $30 million of insurance-related tax), so sub-category movements across 2024–25 to 2025–26 should be read with care. Category totals are identical in both.</li>" +
+      "<li>Revenue sub-categories for actual years follow the Report on State Finances (UPF tables); for 2026–27 onwards they follow Budget Paper 2 Tables 3.2 to 3.4. The two documents classify a few small items differently (for example, about $30 million of insurance-related tax), so sub-category movements across 2025–26 to 2026–27 should be read with care. Category totals are identical in both.</li>" +
       "<li>Royalties are split by commodity only from 2024–25, the earliest actual year in Budget Paper 2 Table 3.4. Earlier years show royalties and land rents.</li></ul></div>" +
 
       '<h2 style="margin-top:40px">Checks and known gaps</h2><div class="prose small"><p>The build script runs a set of reconciliation checks each time it is run: every breakdown against its total, revenue less expenses against the published operating balance, the 2024–25 outcome in the Report on State Finances against the same figure in the 2026–27 Budget, each reconciliation table from start to finish, and the regional table against its total. ' +
       (flags.length ? "Checks where the published figures themselves do not add up are listed here rather than adjusted:</p><ul style='padding-left:18px'>" + flags.map(function (f) { return "<li>" + ML.esc(f.check) + ": " + f.a + " against " + f.b + " (difference " + f.diff + ")</li>"; }).join("") + "</ul>" : "All checks pass.</p>") +
       "<p><b>Portfolios.</b> Departmental detail comes from the 2026–27 Service Delivery Statements: each department's budget summary, staffing, capital outlays, income statement and service standards, plus the 16 Hospital and Health Services. The build checks that service areas, staff and expense lines add to each statement's totals, that every service standard's three published values appear together on one line of the source, and that every footnote marker on a service standard is matched to its note under the table. Those notes are shown with each measure. Three measures in the Housing and Public Works statement and one staffing row in the Premier and Cabinet statement are laid out in a way the parser cannot read, and were transcribed by hand from the source page; the site labels those measures. Met or missed is shown only where a target states a direction (such as “&gt;95%” or “≤1.0”). Statutory bodies other than the Hospital and Health Services, and commercialised business units such as QBuild and RoadTek, are not yet included. The Queensland Corrective Services financial statements are published as images and could not be read.</p>" +
-      "<p>Known gaps: the 2025–26 Report on State Finances had not been published when this data was built. Regional figures cover only the current Budget year. Departmental figures cover only the three years each Service Delivery Statement shows.</p></div>" +
+      "<p>Known gaps: Regional figures cover only the current Budget year. Departmental figures cover only the three years each Service Delivery Statement shows.</p></div>" +
 
       '<h2 style="margin-top:40px">Headline figures, all years</h2><p class="small muted">The same figures the charts use, as a table.</p><div class="tbl-wrap" style="margin-top:12px"><table class="ledger">' + tbl + "</table></div>" +
       (ML.LOCAL ? '<p style="margin-top:14px"><button class="btn-link" type="button" id="dl">Download these figures (CSV)</button></p>' : "");

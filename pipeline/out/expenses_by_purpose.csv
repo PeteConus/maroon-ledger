@@ -237,16 +237,66 @@ fy,item,value_$m,source_ref
 2024-25,Transport > Railway transport,2926.0,
 2024-25,Transport > Multi-mode urban transport,1136.0,
 2024-25,Transport > Transport n.e.c.,1194.0,
-2025-26,General public services,9750.0,BP2 Table 8.14
-2025-26,Public order and safety,9377.0,BP2 Table 8.14
-2025-26,Economic affairs,3320.0,BP2 Table 8.14
-2025-26,Environmental protection,1230.0,BP2 Table 8.14
-2025-26,Housing and community amenities,2320.0,BP2 Table 8.14
-2025-26,Health,30772.0,BP2 Table 8.14
-2025-26,"Recreation, culture and religion",1583.0,BP2 Table 8.14
-2025-26,Education,22451.0,BP2 Table 8.14
-2025-26,Social protection,9318.0,BP2 Table 8.14
-2025-26,Transport,10743.0,BP2 Table 8.14
+2025-26,General public services,9720.0,"RSF 2025-26, GGS Expenses by Function"
+2025-26,"General public services > Executive and legislative organs, financial and fiscal affairs, external affairs",1253.0,
+2025-26,General public services > General services,989.0,
+2025-26,General public services > Public debt transactions,3402.0,
+2025-26,General public services > Transfers of a general character between level of government,1016.0,
+2025-26,General public services > General public services n.e.c.,3061.0,
+2025-26,Public order and safety,9167.0,"RSF 2025-26, GGS Expenses by Function"
+2025-26,Public order and safety > Police services,4120.0,
+2025-26,Public order and safety > Civil and fire protection services,997.0,
+2025-26,Public order and safety > Law courts,1585.0,
+2025-26,Public order and safety > Prisons,2452.0,
+2025-26,Public order and safety > Public order and safety n.e.c.,13.0,
+2025-26,Economic affairs,2949.0,"RSF 2025-26, GGS Expenses by Function"
+2025-26,"Economic affairs > General economic, commercial and labour affairs",434.0,
+2025-26,"Economic affairs > Agriculture, forestry, fishing and hunting",692.0,
+2025-26,Economic affairs > Fuel and energy,664.0,
+2025-26,"Economic affairs > Mining, manufacturing and construction",669.0,
+2025-26,Economic affairs > R&D - economic affairs,160.0,
+2025-26,Economic affairs > Other industries,265.0,
+2025-26,Economic affairs > Economic affairs n.e.c.,65.0,
+2025-26,Environmental protection,1019.0,"RSF 2025-26, GGS Expenses by Function"
+2025-26,Environmental protection > Protection of biodiversity and landscape,397.0,
+2025-26,Environmental protection > Environmental protection n.e.c.,622.0,
+2025-26,Housing and community amenities,2538.0,"RSF 2025-26, GGS Expenses by Function"
+2025-26,Housing and community amenities > Housing development,1794.0,
+2025-26,Housing and community amenities > Community development,262.0,
+2025-26,Housing and community amenities > Water supply,322.0,
+2025-26,Housing and community amenities > Housing and community amenities n.e.c.,160.0,
+2025-26,Health,30916.0,"RSF 2025-26, GGS Expenses by Function"
+2025-26,Health > Outpatient services,4707.0,
+2025-26,Health > Hospital services,15981.0,
+2025-26,Health > Mental health institutions,881.0,
+2025-26,Health > Community health services,6983.0,
+2025-26,Health > Public health services,639.0,
+2025-26,Health > R&D - health,270.0,
+2025-26,Health > Health n.e.c.,1454.0,
+2025-26,"Recreation, culture and religion",1702.0,"RSF 2025-26, GGS Expenses by Function"
+2025-26,"Recreation, culture and religion > Recreational and sporting services",1057.0,
+2025-26,"Recreation, culture and religion > Cultural services",567.0,
+2025-26,"Recreation, culture and religion > Recreation, culture and religion n.e.c.",77.0,
+2025-26,Education,22578.0,"RSF 2025-26, GGS Expenses by Function"
+2025-26,Education > Pre primary and primary education,11311.0,
+2025-26,Education > Secondary education,7123.0,
+2025-26,Education > Tertiary education,1853.0,
+2025-26,Education > Subsidiary services to education,263.0,
+2025-26,Education > Education n.e.c.,2029.0,
+2025-26,Social protection,9135.0,"RSF 2025-26, GGS Expenses by Function"
+2025-26,Social protection > Sickness and disability,2767.0,
+2025-26,Social protection > Old age,23.0,
+2025-26,Social protection > Family and children,3751.0,
+2025-26,Social protection > Housing,559.0,
+2025-26,Social protection > Social exclusion n.e.c.,499.0,
+2025-26,Social protection > Social protection n.e.c.,1532.0,
+2025-26,Transport,10421.0,"RSF 2025-26, GGS Expenses by Function"
+2025-26,Transport > Road transport,4274.0,
+2025-26,Transport > Bus transport,167.0,
+2025-26,Transport > Water transport,127.0,
+2025-26,Transport > Railway transport,3140.0,
+2025-26,Transport > Multi mode urban transport,1171.0,
+2025-26,Transport > Transport n.e.c.,1542.0,
 2026-27,General public services,10857.0,BP2 Table 8.14
 2026-27,Public order and safety,9646.0,BP2 Table 8.14
 2026-27,Economic affairs,3550.0,BP2 Table 8.14

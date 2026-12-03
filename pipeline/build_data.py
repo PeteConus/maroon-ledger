@@ -29,7 +29,7 @@ SITE.mkdir(parents=True, exist_ok=True)
 ACTUAL = R.RSF_YEARS                     # 2021-22 .. 2024-25
 FWD = B.FWD                              # 2025-26 .. 2029-30
 YEARS = ACTUAL + FWD
-STATUS = {**{y: "actual" for y in ACTUAL}, "2025-26": "estimate", "2026-27": "budget",
+STATUS = {**{y: "actual" for y in ACTUAL}, "2026-27": "budget",
           "2027-28": "projection", "2028-29": "projection", "2029-30": "projection"}
 STATUS_LABEL = {"actual": "Actual", "estimate": "Estimated actual", "budget": "Budget",
                 "projection": "Projection"}
@@ -135,7 +135,7 @@ gsp_last = max(y for y in YEARS if y in gsp_a)
 context = {}
 g, p = gsp_a[gsp_last], erp["2024-25"]
 for y in YEARS:
-    if y in ACTUAL:
+    if y in erp:  # ABS ERP where published (30 June 2026 ERP not yet out when 2025-26 became actual)
         c = {"pop": erp[y], "pop_basis": "ABS ERP, 30 June"}
     else:
         p *= 1 + pop_growth[y] / 100
