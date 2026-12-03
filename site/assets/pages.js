@@ -55,7 +55,7 @@
         ML.info(isRev ? "Total revenue" : "Total expenses",
           "<p>" + (isRev ? "All revenue from transactions of the General Government Sector: taxes, Commonwealth grants, royalties, fees and charges, interest and dividends. It excludes revaluations and other economic flows."
             : "All expenses from transactions of the General Government Sector, grouped by the purpose they serve (the ABS Government Purpose Classification). It includes depreciation, a non-cash cost, and excludes capital purchases, which appear in the capital program.") + "</p>" +
-          "<dl><dt>Amount</dt><dd>" + ML.bn(listTotal) + "</dd><dt>Year</dt><dd>" + ML.yearLabel(fy) + "</dd><dt>Source</dt><dd>" + ML.sourceLink(ML.yearInfo[fy].src, fy === "2025-26" || !ML.isActual(fy) ? "Table 8.1" : "Outcomes Report, Operating Statement by Sector") + "</dd></dl>" +
+          "<dl><dt>Amount</dt><dd>" + ML.bn(listTotal) + "</dd><dt>Year</dt><dd>" + ML.yearLabel(fy) + "</dd><dt>Source</dt><dd>" + ML.sourceLink(ML.yearInfo[fy].src, !ML.isActual(fy) ? "Table 8.1" : "Outcomes Report, Operating Statement by Sector") + "</dd></dl>" +
           (!isRev && !ML.isActual(fy) ? '<p class="small muted">Sub-purpose detail (for example, hospitals within Health) is published only for actual years, in the Report on State Finances.</p>' : ""));
       });
     }
