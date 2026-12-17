@@ -1,4 +1,4 @@
-Maroon Ledger data build 2026-12-03 21:39
+Maroon Ledger data build 2026-12-17 06:34
 767 checks, 764 pass, 3 flagged (tolerance $3m unless stated)
 
 PASS  BP2 nominal GSP growth 2024-25 vs ABS (2024-25 State Accounts, the vintage BP2 quoted): 3.6 vs 3.6 (diff 0.0)

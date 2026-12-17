@@ -62,8 +62,11 @@ A handful of values the PDF layout defeats are transcribed by hand in `extract_s
 
 - **2025-26 Report on State Finances**: loaded December 2026 (tabled 3 December 2026). 2025-26 is now
   an actual year. `compare_rsf_2025_26.py` writes the estimated actual against the outcome to
-  `out/rsf_2025-26_est_vs_outcome.csv`. Population for 2025-26 stays derived until ABS publishes the
-  30 June 2026 ERP; then refresh `sources/abs/310104.xlsx` and rebuild.
+  `out/rsf_2025-26_est_vs_outcome.csv`.
+- **ABS population** (each December, National, state and territory population for the June quarter):
+  replace `sources/abs/310104.xlsx` and rebuild. Projection years grow from the latest 30 June ERP in
+  the file. The 30 June 2026 ERP was loaded 17 December 2026; `compare_erp_2026.py` writes old against
+  new population and per-person effects to `out/erp_2026_update.csv`.
 - **2027-28 Budget** (June 2027): point the extractors at the new Budget Papers 2 and 3 and the new
   Service Delivery Statements, rebuild, and read every SDS line in `validation.txt`.
 

@@ -1,0 +1,10 @@
+fy,pop_old,pop_new,change,change_pct,per_person_effect_pct,basis_old,basis_new
+2021-22,5310905.0,5310905.0,0.0,0.0,0.0,"ABS ERP, 30 June","ABS ERP, 30 June"
+2022-23,5450235.0,5450235.0,0.0,0.0,0.0,"ABS ERP, 30 June","ABS ERP, 30 June"
+2023-24,5571890.0,5571890.0,0.0,0.0,0.0,"ABS ERP, 30 June","ABS ERP, 30 June"
+2024-25,5670203.0,5670331.0,128.0,0.002,-0.002,"ABS ERP, 30 June","ABS ERP, 30 June"
+2025-26,5769432,5761166.0,-8266.0,-0.143,0.143,Derived: 30 June 2025 ERP grown at Budget population forecast (1.75%),"ABS ERP, 30 June"
+2026-27,5855973,5847583,-8390,-0.143,0.143,Derived: 30 June 2025 ERP grown at Budget population forecast (1.5%),Derived: 30 June 2026 ERP grown at Budget population forecast (1.5%)
+2027-28,5929173,5920678,-8495,-0.143,0.143,Derived: 30 June 2025 ERP grown at Budget population forecast (1.25%),Derived: 30 June 2026 ERP grown at Budget population forecast (1.25%)
+2028-29,6003287,5994687,-8600,-0.143,0.143,Derived: 30 June 2025 ERP grown at Budget population forecast (1.25%),Derived: 30 June 2026 ERP grown at Budget population forecast (1.25%)
+2029-30,6078328,6069620,-8708,-0.143,0.143,Derived: 30 June 2025 ERP grown at Budget population forecast (1.25%),Derived: 30 June 2026 ERP grown at Budget population forecast (1.25%)
