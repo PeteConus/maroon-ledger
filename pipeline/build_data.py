@@ -53,9 +53,9 @@ SOURCES = {
     "abs5220": {"title": "Australian National Accounts: State Accounts, 2025-26 (cat. 5220.0), Queensland",
                 "url": "https://www.abs.gov.au/statistics/economy/national-accounts/australian-national-accounts-state-accounts/latest-release",
                 "publisher": "Australian Bureau of Statistics", "date": "18 November 2026"},
-    "abs3101": {"title": "National, state and territory population, March 2026 (cat. 3101.0)",
+    "abs3101": {"title": "National, state and territory population, June 2026 (cat. 3101.0)",
                 "url": "https://www.abs.gov.au/statistics/people/population/national-state-and-territory-population/latest-release",
-                "publisher": "Australian Bureau of Statistics", "date": "2026"},
+                "publisher": "Australian Bureau of Statistics", "date": "17 December 2026"},
     "abs3218": {"title": "Regional population, 2024-25 (cat. 3218.0), SA2 to SA4",
                 "url": "https://www.abs.gov.au/statistics/people/population/regional-population/latest-release",
                 "publisher": "Australian Bureau of Statistics", "date": "31 March 2026"},
@@ -133,13 +133,17 @@ for y in YEARS:
 # later years grown from the latest ABS year at the Budget nominal GSP forecasts.
 gsp_last = max(y for y in YEARS if y in gsp_a)
 context = {}
-g, p = gsp_a[gsp_last], erp["2024-25"]
+# Population likewise: ABS ERP at 30 June where published; later years grown from the latest ERP year
+# at the Budget population forecasts.
+erp_last = max(y for y in YEARS if y in erp)
+erp_label = f"30 June {erp_last[:2]}{erp_last[-2:]} ERP"
+g, p = gsp_a[gsp_last], erp[erp_last]
 for y in YEARS:
-    if y in erp:  # ABS ERP where published (30 June 2026 ERP not yet out when 2025-26 became actual)
+    if y in erp:
         c = {"pop": erp[y], "pop_basis": "ABS ERP, 30 June"}
     else:
         p *= 1 + pop_growth[y] / 100
-        c = {"pop": round(p), "pop_basis": f"Derived: 30 June 2025 ERP grown at Budget population forecast ({pop_growth[y]}%)"}
+        c = {"pop": round(p), "pop_basis": f"Derived: {erp_label} grown at Budget population forecast ({pop_growth[y]}%)"}
     if y in gsp_a:
         gc = {"gsp": gsp_a[y], "gsp_basis": "ABS actual"}
     else:
