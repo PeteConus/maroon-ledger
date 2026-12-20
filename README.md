@@ -30,7 +30,8 @@ pipeline/
   extract_rsf.py      Reports on State Finances (actual years)
   extract_bp2.py      2026-27 Budget Paper 2 (2025-26 onwards)
   extract_sds.py      2026-27 Service Delivery Statements (portfolios and HHSs)
-  extract_other.py    MYFER reconciliation, past Budgets (open data), BP3 regions, ABS
+  extract_myfer.py    2026-27 Mid-Year Fiscal and Economic Review (December 2026)
+  extract_other.py    2025-26 MYFER reconciliation, past Budgets (open data), BP3 regions, ABS
   parse_lib.py        shared PDF-table helpers
   build_pages.py      writes the HTML page shells
   sources/            every source document, kept so the build re-runs offline
@@ -67,6 +68,12 @@ A handful of values the PDF layout defeats are transcribed by hand in `extract_s
   replace `sources/abs/310104.xlsx` and rebuild. Projection years grow from the latest 30 June ERP in
   the file. The 30 June 2026 ERP was loaded 17 December 2026; `compare_erp_2026.py` writes old against
   new population and per-person effects to `out/erp_2026_update.csv`.
+- **2026-27 MYFER**: loaded December 2026 (released 15 December 2026). Shown beside the Budget, not in place
+  of it: the June Budget stays the base on every page because the MYFER has no spending by purpose, regional
+  capital or portfolio detail. It adds a reconciliation (Bottom line), a Budget vs MYFER table, a line on the
+  Track record vintage chart and a note on the Overview. `out/myfer_2026-27_vs_budget.csv` holds the comparison.
+  The 2027-28 Budget replaces it as the base; the next MYFER (December 2027) slots in the same way via
+  `extract_myfer.py` with the new file name and table titles.
 - **2027-28 Budget** (June 2027): point the extractors at the new Budget Papers 2 and 3 and the new
   Service Delivery Statements, rebuild, and read every SDS line in `validation.txt`.
 

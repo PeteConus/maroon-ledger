@@ -1,3 +1,12 @@
+publication,line,group,2026-27,2027-28,2028-29,2029-30
+2026-27 MYFER,2026-27 Budget NOB,start,-6176.0,-3291.0,-1996.0,619.0
+2026-27 MYFER,Taxation revisions,parameter,-2686.0,-1410.0,-531.0,-49.0
+2026-27 MYFER,Royalty and land rent revisions,parameter,1071.0,421.0,313.0,468.0
+2026-27 MYFER,GST revisions,parameter,-263.0,-294.0,-901.0,-859.0
+2026-27 MYFER,Federal Government funding revision,parameter,141.0,299.0,-301.0,-40.0
+2026-27 MYFER,Expense measures,decision,-3.0,0.0,0.0,-13.0
+2026-27 MYFER,Other parameter adjustments,parameter,160.0,-400.0,692.0,38.0
+2026-27 MYFER,2026-27 MYFER NOB,end,-7756.0,-4675.0,-2724.0,164.0
 publication,line,group,2025-26,2026-27,2027-28,2028-29
 2026-27 Budget,2025-26 MYFER NOB,start,-8968.0,-6318.0,-4760.0,-1048.0
 2026-27 Budget,Taxation revisions,parameter,1003.0,549.0,824.0,1165.0
@@ -8,6 +17,7 @@ publication,line,group,2025-26,2026-27,2027-28,2028-29
 2026-27 Budget,Expense measures,decision,-602.0,-2477.0,-511.0,-594.0
 2026-27 Budget,Other parameter adjustments,parameter,78.0,-565.0,726.0,-1240.0
 2026-27 Budget,2026-27 Budget NOB,end,-8845.0,-6176.0,-3291.0,-1996.0
+publication,line,group,2025-26,2026-27,2027-28,2028-29
 2025-26 MYFER,2025-26 Budget NOB,start,-8581.0,-5864.0,-4285.0,-1086.0
 2025-26 MYFER,Taxation revisions,parameter,565.0,372.0,332.0,379.0
 2025-26 MYFER,Royalty and land rent revisions,parameter,-754.0,-352.0,-147.0,-93.0

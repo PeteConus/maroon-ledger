@@ -63,6 +63,15 @@
     return render;
   }
 
+  // The June Budget is the base; for its years, say where the December MYFER now has the bottom line.
+  function myferNote(fy, s) {
+    var M = D.myfer, i = M ? M.years.indexOf(fy) : -1;
+    if (i < 0) return "";
+    var l = M.lines.filter(function (x) { return x.key === "nob"; })[0], v = l.myfer[i];
+    return '<p class="small" style="margin-top:8px"><b>Updated December 2026:</b> the 2026–27 Mid-Year Fiscal and Economic Review now forecasts a net operating ' + ML.balanceWord(v) + " of " + ML.bn(Math.abs(v)) +
+      " for " + ML.disp(fy) + '. <a href="bottom-line.html#myfer">See what changed since the Budget</a></p>';
+  }
+
   P.overview = function () {
     function draw() {
       var fy = ML.getFY(), s = D.series[fy], y = ML.yearInfo[fy];
@@ -74,7 +83,7 @@
         '<div class="right"><div class="lab">Expenses</div><div class="fig">' + ML.bn(s.expenses) + '</div><div class="lab">Costs incurred</div></div></div>' +
         '<div class="balance-line"><span><b>Net operating ' + ML.balanceWord(s.nob) + '</b><br><span class="small muted">Revenue less expenses, the State\'s headline measure</span></span><span class="fig double tnum">' + ML.bn(s.nob) + "</span></div>" +
         '<div class="subfigs"><div><b class="tnum">' + ML.bn(s.pnfa) + "</b>Spent on new assets (capital purchases)</div><div><b class=\"tnum\">" + ML.bn(s.fiscal_balance) + "</b>Fiscal balance, after capital spending</div></div>" +
-        '<p class="small muted" style="margin-top:12px">' + ML.yearLabel(fy) + " · General Government Sector · <a href=\"sources.html\">Sources and exact figures</a></p>";
+        '<p class="small muted" style="margin-top:12px">' + ML.yearLabel(fy) + " · General Government Sector · <a href=\"sources.html\">Sources and exact figures</a></p>" + myferNote(fy, s);
       $("#ftm-eyebrow").innerHTML = "Budget breakdown · " + ML.yearLabel(fy);
       moneyPanel($("#rev-panel"), "revenue", fy);
       moneyPanel($("#exp-panel"), "expenses", fy);
