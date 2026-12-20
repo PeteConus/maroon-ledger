@@ -162,6 +162,11 @@ PAGES = {
     <div class="card"><h3 id="wf-title"></h3><p class="small muted">$ million. Positive values improve the balance.</p><div class="chart" id="waterfall"></div>
     <div class="legend"><span><i style="background:#8c1f3d"></i>Government decisions</span><span><i style="background:#2f7fc4"></i>Economy and other revisions</span><span><i style="background:#554a4d"></i>Opening and closing balance</span></div></div>
   </div>
+  <div id="myfer" style="margin-top:40px"><p class="eyebrow">Since the Budget</p><h2>The 2026–27 Mid-Year Fiscal and Economic Review.</h2>
+  <p class="small" style="max-width:70ch;margin:10px 0 16px">Treasury's December 2026 update, set beside the June Budget. The rest of this site stays on the Budget figures, because the MYFER does not republish spending by purpose, regional capital or portfolio detail. Choose “2026–27 MYFER” under Publication above for the line-by-line reconciliation.</p>
+  <div class="controls"><label class="ctl">Year<select id="my-year"></select></label></div>
+  <div class="tbl-wrap" style="max-width:760px"><table class="ledger" id="my-table"></table></div>
+  <p class="chart-note" id="my-note" style="max-width:760px"></p></div>
   <div class="card tint" style="margin-top:28px"><h3>How we group the lines</h3><p class="small">The line items and figures are exactly as published. The grouping into “government decisions” and “economy and other revisions” is ours. We count revenue measures, expense measures and the additional enterprise bargaining provision as decisions; everything else, including “other parameter adjustments”, as revisions. Treasury notes that other parameter adjustments include Commonwealth funding revisions, flows from government-owned corporations, interest, depreciation, lapses and deferrals, so a small part of that line may reflect earlier decisions.</p></div>
 </div></section>
 """),
@@ -195,7 +200,7 @@ PAGES = {
   <h2>How the forecast moved.</h2>
   <p class="lede" style="margin:10px 0 18px">Each line is one Budget's path for the measure. The maroon line is what happened.</p>
   <div class="card"><div class="chart" id="vint-chart"></div><div class="legend" id="vint-legend"></div>
-  <p class="chart-note">Each Budget publishes four years: the Budget year and three projection years. The gold line is the current 2026–27 Budget. Comparing forecasts with outcomes says nothing on its own about whether a forecast was reasonable when it was made.</p></div>
+  <p class="chart-note">Each Budget publishes four years: the Budget year and three projection years. The gold line is the current 2026–27 Budget; the blue line is its December 2026 Mid-Year Fiscal and Economic Review update. Comparing forecasts with outcomes says nothing on its own about whether a forecast was reasonable when it was made.</p></div>
 </div></section>
 """),
     "sources.html": ("sources", "Sources and method: The Maroon Ledger", "The official sources, definitions, calculations and limitations behind The Maroon Ledger.", False,

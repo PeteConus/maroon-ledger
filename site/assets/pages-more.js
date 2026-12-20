@@ -222,11 +222,38 @@
         if (i < steps.length - 1) S("line", { x1: x(b), x2: x(b), y1: y0 + rowH - 12, y2: y0 + rowH + 6, stroke: "#85797c", "stroke-dasharray": "2 2" }, svg);
       });
     }
-    pub.addEventListener("change", function () { years(); ry.value = 1; draw(); });
+    function defYear() { var i = D.reconciliations[+pub.value].years.indexOf(D.currentBudget); ry.value = i < 0 ? 0 : i; }
+    pub.addEventListener("change", function () { years(); defYear(); draw(); });
     ry.addEventListener("change", draw);
-    years(); ry.value = 1; draw();
+    years(); defYear(); draw();
     on("mlresize", draw);
+    myfer();
   };
+
+  /* Budget and MYFER side by side. The Budget stays the base on every other page. */
+  function myfer() {
+    var M = D.myfer, sel = $("#my-year");
+    if (!M || !sel) return;
+    sel.innerHTML = M.years.map(function (y, i) { return '<option value="' + i + '">' + ML.disp(y) + "</option>"; }).join("");
+    var tdv = function (v, sign) { return '<td class="' + (v < 0 ? "neg" : "") + '">' + ML.mn(v, { sign: sign }) + "</td>"; };
+    function draw() {
+      var i = +sel.value, y = M.years[i];
+      var html = "<thead><tr><th>" + ML.disp(y) + " ($m)</th><th>Budget<br><span style='font-weight:400;text-transform:none;letter-spacing:0'>June 2026</span></th><th>MYFER<br><span style='font-weight:400;text-transform:none;letter-spacing:0'>Dec 2026</span></th><th>Change</th></tr></thead><tbody>";
+      M.lines.forEach(function (l) {
+        var cls = ["revenue", "expenses", "nob"].indexOf(l.key) >= 0 ? "sub" : "lvl1";
+        html += '<tr class="' + cls + '"><td>' + l.name + "</td>" + tdv(l.budget[i]) + tdv(l.myfer[i]) + tdv(l.myfer[i] - l.budget[i], true) + "</tr>";
+      });
+      if (i === 0) {
+        html += '<tr class="group"><td colspan="4">Selected taxes and royalties</td></tr>';
+        M.detail2627.forEach(function (l) { html += '<tr class="lvl1"><td>' + l.name + "</td>" + tdv(l.budget) + tdv(l.myfer) + tdv(l.myfer - l.budget, true) + "</tr>"; });
+      }
+      $("#my-table").innerHTML = html + "</tbody>";
+      $("#my-note").innerHTML = "Source: " + ML.sourceLink(M.src, "Tables 5.1, 5.4, 5.6, 5.7" + (i === 0 ? " and 6.1" : "")) + ". The Budget column is the June 2026 Budget as restated in the MYFER, which matches Budget Paper 2 line for line. For debt lines, a positive change means more debt. " +
+        (i === 0 ? "" : "Tax and royalty detail is shown for 2026–27 only, the one year for which the MYFER restates the Budget figure.");
+    }
+    sel.addEventListener("change", draw);
+    draw();
+  }
 
   /* ======================================================== REGIONS */
   P.regions = function () {
@@ -320,20 +347,20 @@
       keys.forEach(function (b, bi) {
         var pts = yrs.map(function (y, i) { var o = V[b][y]; return o && o[k] !== null && o[k] !== undefined ? [x(i), yv(o[k]), y, o[k]] : null; }).filter(Boolean);
         if (!pts.length) return;
-        var latest = b === D.currentBudget, colr = latest ? GOLD : "#b9aaa5";
+        var isMy = / MYFER$/.test(b), latest = b === D.currentBudget || isMy, colr = isMy ? BLUE : latest ? GOLD : "#b9aaa5", lbl = isMy ? ML.disp(b) : ML.disp(b) + " Budget";
         S("path", { d: pts.map(function (p, i) { return (i ? "L" : "M") + p[0] + "," + p[1]; }).join(""), fill: "none", stroke: colr, "stroke-width": latest ? 2.5 : 1.75, "stroke-dasharray": "5 3" }, svg);
         pts.forEach(function (p) {
           var c = S("circle", { cx: p[0], cy: p[1], r: 4, fill: "#fff", stroke: colr, "stroke-width": 2 }, svg);
-          c.addEventListener("mousemove", function (e) { ML.tip.show("<b>" + ML.disp(b) + " Budget</b><br>forecast for " + ML.disp(p[2]) + ": " + ML.bn(p[3]), e.clientX, e.clientY); });
+          c.addEventListener("mousemove", function (e) { ML.tip.show("<b>" + lbl + "</b><br>forecast for " + ML.disp(p[2]) + ": " + ML.bn(p[3]), e.clientX, e.clientY); });
           c.addEventListener("mouseleave", ML.tip.hide);
         });
-        if (latest) { var lp = pts[pts.length - 1], lt = S("text", { x: lp[0] + 8, y: lp[1] + 4, "font-size": 11, fill: "#8a5a05" }, svg); lt.textContent = ML.disp(b) + " Budget"; }
+        if (latest) { var lp = pts[pts.length - 1], lt = S("text", { x: lp[0] + 8, y: lp[1] + (isMy ? 16 : -6), "font-size": 11, fill: isMy ? BLUE : "#8a5a05" }, svg); lt.textContent = lbl; }
       });
       var act = yrs.map(function (y, i) { return ML.yearInfo[y].status === "actual" || ML.yearInfo[y].status === "estimate" ? [x(i), yv(D.series[y][k]), y] : null; }).filter(Boolean);
       S("path", { d: act.map(function (p, i) { return (i ? "L" : "M") + p[0] + "," + p[1]; }).join(""), fill: "none", stroke: "#73182c", "stroke-width": 3 }, svg);
       act.forEach(function (p) { S("circle", { cx: p[0], cy: p[1], r: 5, fill: ML.yearInfo[p[2]].status === "estimate" ? "#fff" : "#73182c", stroke: "#73182c", "stroke-width": 2 }, svg); });
       var la = act[act.length - 1], t2 = S("text", { x: la[0] + 8, y: la[1] - 8, "font-size": 12, "font-weight": 600, fill: "#73182c" }, svg); t2.textContent = "Outcome";
-      $("#vint-legend").innerHTML = '<span><i style="background:#73182c"></i>Outcome' + (act.some(function (p) { return ML.yearInfo[p[2]].status === "estimate"; }) ? " (hollow: estimated actual)" : "") + '</span><span><i class="dash" style="color:#b9aaa5"></i>Earlier Budgets</span><span><i class="dash" style="color:' + GOLD + '"></i>2026–27 Budget</span>';
+      $("#vint-legend").innerHTML = '<span><i style="background:#73182c"></i>Outcome' + (act.some(function (p) { return ML.yearInfo[p[2]].status === "estimate"; }) ? " (hollow: estimated actual)" : "") + '</span><span><i class="dash" style="color:#b9aaa5"></i>Earlier Budgets</span><span><i class="dash" style="color:' + GOLD + '"></i>2026–27 Budget</span>' + (Object.keys(V).some(function (b) { return / MYFER$/.test(b); }) ? '<span><i class="dash" style="color:' + BLUE + '"></i>2026–27 MYFER (December 2026)</span>' : "");
     }
     segment(mEl, draw);
     draw();
@@ -365,6 +392,7 @@
        ["Actual", "Audited outcome published in the Report on State Finances after the year ends."],
        ["Estimated actual", "Treasury's estimate for a year that has ended or is ending, published in the next Budget before the audited outcome is available. The Portfolios page still shows 2025–26 on this basis, because the Service Delivery Statements were published before the 2025–26 Report on State Finances."],
        ["Budget and projections", "The Budget year and the three following projection (forward estimate) years in the current Budget."],
+       ["Mid-Year Fiscal and Economic Review (MYFER)", "Treasury's December update of the Budget-year estimate and the three projection years. This site keeps the June Budget as its base, because the MYFER does not republish spending by purpose, regional capital or portfolio detail; the MYFER figures are shown beside it on the Bottom line page."],
        ["Expenses by purpose", "The ABS Government Purpose Classification, used by all Australian governments under the Uniform Presentation Framework. Sub-purposes are published only in the Report on State Finances, so only for actual years."]].map(function (d) {
         return "<div><b>" + d[0] + "</b><p>" + d[1] + "</p></div>";
       }).join("") + "</div>" +

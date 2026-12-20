@@ -18,6 +18,7 @@ from pathlib import Path
 import extract_rsf as R
 import extract_bp2 as B
 import extract_other as O
+import extract_myfer as MF
 from parse_lib import all_text
 
 ROOT = Path(__file__).parent
@@ -44,6 +45,9 @@ SOURCES = {
     "myfer": {"title": "2025-26 Mid-Year Fiscal and Economic Review",
               "url": "https://www.treasury.qld.gov.au/files/mid-year-fiscal-and-economic-review-2025-26.pdf",
               "publisher": "Queensland Treasury", "date": "December 2025"},
+    "myfer2627": {"title": "2026-27 Mid-Year Fiscal and Economic Review",
+                  "url": "https://www.treasury.qld.gov.au/files/mid-year-fiscal-and-economic-review-2026-27.pdf",
+                  "publisher": "Queensland Treasury", "date": "15 December 2026"},
     **{f"rsf{y}": {"title": f"{y} Report on State Finances of the Queensland Government",
                    "url": f"https://www.treasury.qld.gov.au/files/Report-on-State-Finances-{y}.pdf",
                    "publisher": "Queensland Treasury", "date": f"tabled after 30 June 20{y[-2:]}"} for y in ACTUAL},
@@ -319,7 +323,9 @@ def recon_block(pub, from_, years, lines, srcid, ref):
 
 ry, rl = B.reconciliation()
 my, ml = O.myfer_reconciliation()
+my2, ml2 = MF.reconciliation()
 reconciliations = [
+    recon_block("2026-27 MYFER", "2026-27 Budget", my2, ml2, "myfer2627", "Table 2.2"),
     recon_block("2026-27 Budget", "2025-26 MYFER", ry, rl, "bp2", "Table 2.2"),
     recon_block("2025-26 MYFER", "2025-26 Budget", my, ml, "myfer", "Table 3"),
 ]
@@ -335,6 +341,63 @@ for b, yrs in past.items():
 # full forecast vintages for the 'how the forecast moved' chart
 vintages = {b: {y: v for y, v in yrs.items()} for b, yrs in past.items()}
 vintages["2026-27"] = {y: {k: series[y][k] for k in ["revenue", "expenses", "nob", "ggs_net_debt", "nfps_net_debt"]} for y in FWD if y >= "2026-27"}
+
+# ------------------------------------------------------------------ 2026-27 MYFER (December 2026), shown alongside the Budget
+# Pete, 20 Dec 2026: the Budget stays the base on every page; the MYFER is an update shown beside it.
+mop, mbs, mcf, mtax, mka = MF.operating(), MF.balance(), MF.cashflow(), MF.tax_royalties(), MF.key_aggregates()
+mser = {k: v for d_ in (mop, mbs) for k, v in d_.items()}
+for k in ["cash_receipts", "cash_payments", "cash_net_operating", "cash_surplus"]:
+    mser[k] = mcf[k]
+VKEYS = ["revenue", "expenses", "nob", "ggs_net_debt", "nfps_net_debt"]
+vintages["2026-27 MYFER"] = {y: {k: mser[k][y] for k in VKEYS} for y in MF.YEARS}
+
+# MYFER's restated Budget column must equal Budget Paper 2; its 2025-26 column must equal the RSF.
+for k in HKEYS + BKEYS + CKEYS:
+    check(f"MYFER Budget column 2026-27 {k} vs BP2", mser[k]["budget_2026_27"], series["2026-27"][k])
+    check(f"MYFER 2025-26 outcome {k} vs RSF 2025-26", mser[k]["outcome_2025_26"], series["2025-26"][k])
+for y in MF.YEARS:
+    check(f"MYFER {y} revenue - expenses = NOB", mser["revenue"][y] - mser["expenses"][y], mser["nob"][y])
+    check(f"MYFER {y} revenue lines sum to total", sum(mser[k][y] for k in HKEYS if k.startswith("rev_")), mser["revenue"][y])
+    check(f"MYFER {y} expense lines sum to total", sum(mser[k][y] for k in HKEYS if k.startswith("exp_")), mser["expenses"][y])
+    check(f"MYFER {y} cash receipts items sum to total", sum(v[y] for v in mcf["cash_receipts_items"].values()), mser["cash_receipts"][y])
+    check(f"MYFER {y} cash payment items sum to total", sum(v[y] for v in mcf["cash_payments_items"].values()), mser["cash_payments"][y])
+    for k, v in mka.items():
+        check(f"MYFER {y} Table 2.1 {k} vs UPF statements", v[y], mser[k][y])
+    check(f"MYFER {y} Table 6.1 tax lines sum to total", sum(mtax[k][y] for k in ["payroll", "transfer_duty", "other_duties", "gambling", "land", "motor", "other_tax"]), mtax["tax_total"][y])
+    check(f"MYFER {y} Table 6.1 tax total vs operating statement", mtax["tax_total"][y], mser["rev_tax"][y])
+for i, y in enumerate(MF.YEARS):
+    check(f"MYFER reconciliation {y}: opening = BP2 Budget NOB", dict(ml2)["start"][i], series[y]["nob"])
+    check(f"MYFER reconciliation {y}: closing = MYFER operating statement NOB", dict(ml2)["end"][i], mser["nob"][y])
+check("MYFER Table 6.1 Budget column tax total vs BP2", mtax["tax_total"]["budget_2026_27"], brev["tax"]["total"]["2026-27"])
+check("MYFER Table 6.1 Budget column coal vs BP2", mtax["coal"]["budget_2026_27"], brev["roy"]["coal"]["2026-27"])
+check("MYFER Table 6.1 Budget column royalties and land rents vs BP2", mtax["roy_land_total"]["budget_2026_27"], brev["roy"]["total"]["2026-27"])
+check("MYFER Table 6.1 Budget column land tax vs BP2", mtax["land"]["budget_2026_27"], brev["tax"]["land"]["2026-27"])
+check("MYFER Table 6.1 Budget column payroll tax vs BP2", mtax["payroll"]["budget_2026_27"], brev["tax"]["payroll"]["2026-27"])
+
+MYFER_LINES = [  # (key, label, source table)
+    ("revenue", "Total revenue", "Table 5.1"), ("rev_tax", "Taxation revenue", "Table 5.1"),
+    ("rev_grants", "Grants revenue (incl. GST)", "Table 5.1"), ("rev_other", "Other revenue (incl. royalties)", "Table 5.1"),
+    ("expenses", "Total expenses", "Table 5.1"), ("exp_employee", "Employee expenses", "Table 5.1"),
+    ("exp_interest", "Interest expenses", "Table 5.1"), ("nob", "Net operating balance", "Table 5.1"),
+    ("pnfa", "Purchases of non-financial assets", "Table 5.1"), ("fiscal_balance", "Fiscal balance", "Table 5.1"),
+    ("cash_surplus", "Cash surplus/(deficit)", "Table 5.7"),
+    ("ggs_borrowing", "General Government borrowing", "Table 5.4"), ("ggs_net_debt", "General Government net debt", "Table 5.4"),
+    ("nfps_borrowing", "Non-financial Public Sector borrowing", "Table 5.6"), ("nfps_net_debt", "Non-financial Public Sector net debt", "Table 5.6"),
+]
+MYFER_TAX = [("transfer_duty", "Transfer duty"), ("land", "Land tax"), ("payroll", "Payroll tax and mental health levy"),
+             ("coal", "Coal royalties"), ("roy_land_total", "Total royalties and land rents")]
+myfer = {"src": "myfer2627", "years": MF.YEARS,
+         "lines": [{"key": k, "name": n, "ref": r, "budget": [series[y][k] for y in MF.YEARS], "myfer": [mser[k][y] for y in MF.YEARS]}
+                   for k, n, r in MYFER_LINES],
+         # Table 6.1 detail: the MYFER publishes the Budget figure for 2026-27 only
+         "detail2627": [{"key": k, "name": n, "ref": "Table 6.1", "budget": mtax[k]["budget_2026_27"], "myfer": mtax[k]["2026-27"]} for k, n in MYFER_TAX]}
+with open(OUT / "myfer_2026-27_vs_budget.csv", "w", newline="") as f:
+    w = csv.writer(f); w.writerow(["item", "source_table", "fy", "budget_2026-27_$m", "myfer_2026-27_$m", "change_$m"])
+    for ln in myfer["lines"]:
+        for y, b_, m_ in zip(MF.YEARS, ln["budget"], ln["myfer"]):
+            w.writerow([ln["name"], ln["ref"], y, b_, m_, round(m_ - b_, 1)])
+    for ln in myfer["detail2627"]:
+        w.writerow([ln["name"], ln["ref"], "2026-27", ln["budget"], ln["myfer"], round(ln["myfer"] - ln["budget"], 1)])
 
 # ------------------------------------------------------------------ regions
 reg = O.bp3_regions()
@@ -430,8 +493,9 @@ with open(OUT / "track_record.csv", "w", newline="") as f:
         for k in ["revenue", "expenses", "nob", "ggs_net_debt"]:
             w.writerow([t["fy"], k, t["budget"][k], t["outcome"][k], t["outcome_status"], t["outcome"][k] - t["budget"][k]])
 with open(OUT / "reconciliations.csv", "w", newline="") as f:
-    w = csv.writer(f); w.writerow(["publication", "line", "group"] + reconciliations[0]["years"])
-    for rc in reconciliations:
+    w = csv.writer(f)
+    for rc in reconciliations:  # each publication reconciles its own run of years
+        w.writerow(["publication", "line", "group"] + rc["years"])
         w.writerow([rc["publication"], f"{rc['from']} NOB", "start"] + rc["start"])
         for ln in rc["lines"]:
             w.writerow([rc["publication"], ln["name"], ln["group"]] + ln["values"])
@@ -452,7 +516,7 @@ data = {
                "src": f"rsf{y}" if y in ACTUAL else "bp2"} for y in YEARS],
     "series": series, "context": context,
     "revenue": revenue, "expensesByPurpose": expenses_fn, "expensesByType": expenses_type, "capitalByPurpose": capex_fn, "cashItems": cash_items,
-    "reconciliations": reconciliations, "track": track, "vintages": vintages,
+    "reconciliations": reconciliations, "track": track, "vintages": vintages, "myfer": myfer,
     "regions": {"fy": "2026-27", "src": "bp3", "ref": "Appendix C", "popSrc": "abs3218", "total": reg["TOTAL"]["Funds allocated"],
                 "items": regions},
     "sources": SOURCES,
